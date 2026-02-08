@@ -1,7 +1,7 @@
 "use client"
 import Image from "next/image";
 import Button from "./ui/Button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 
@@ -15,9 +15,20 @@ const Navbar = () => {
     { name: "Contact Us", link: "/contact" },
   ];
   const [showMenu, setShowMenu] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   return (
-    <div className="relative lg:block">
+    // <div className="fixed lg:block w-full">
+     <div className={`fixed lg:block w-full z-100 ${scrolled ?'bg-foreground shadow-md':'bg-transparent'}`}>
       <div className="w-full container mx-auto px-4">
         <div className="lg:px-auto w-full flex flex-row items-center justify-between py-3 gap-10">
           <Image
