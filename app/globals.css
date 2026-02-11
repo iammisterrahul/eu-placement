@@ -17,6 +17,7 @@
   --color-border: var(--border);
 }
 
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #edf0f5;
