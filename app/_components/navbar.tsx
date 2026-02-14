@@ -11,7 +11,7 @@ const Navbar = () => {
     { name: "About Us", link: "/about" },
     { name: "Cooperation", link: "/cooperation" },
     { name: "Work", link: "/work" },
-    { name: "Services", link: "/services" },
+    { name: "Job Openings", link: "/job" },
     { name: "Contact Us", link: "/contact" },
   ];
   const [showMenu, setShowMenu] = useState(false)

@@ -1,23 +1,19 @@
+type Job = {
+  title: string
+  candidate: string
+  employment: string
+  workLocation: string
+  city: string
+}
+type JobOpeningProps = {
+  jobData: Job[]
+}
+
 import React from 'react'
 import Button from './ui/Button'
 
-const JobOpening = () => {
-  const jobData = [
-    {
-      title: "Employee in a semi-finished products manufacturing",
-      candidate: "Men, women, married couples up to 50 years old.",
-      employment: "Umowa Zlecenia.",
-      workLocation: "Koluszki (Województwo Łódzkie), Poland.",
-      city: "Łódź, Poland."
-    },
-    {
-      title: "Stone Fabricators",
-      candidate: "Men, women, family couples up to 50 years old.",
-      employment: "Umowa zlecenia.",
-      workLocation: "Poland, Siedlce, Sokołowska 154.",
-      city: "Poland, Łódź."
-    }
-  ]
+const JobOpening = ({jobData}:JobOpeningProps) => {
+ 
   return (
     <section className='py-17 lg:py-25 2xl:py-30'>
       <div className="w-full md:max-w-220 lg:max-w-240 xl:max-w-250 2xl:max-w-294.75 mx-auto px-4 lg:px-0">
