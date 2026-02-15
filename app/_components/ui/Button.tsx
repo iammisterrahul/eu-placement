@@ -1,7 +1,10 @@
 import { ButtonProps, Button as HeroButton } from "@heroui/button";
 import { cn } from "@heroui/theme";
+type Props = ButtonProps & {
+  className?: string;
+};
 
-const Button = ({ children, className, ...props }: ButtonProps) => {
+const Button = ({ children, className, ...props }: Props) => {
   return (
     <HeroButton
       {...props}

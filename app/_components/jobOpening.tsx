@@ -6,14 +6,17 @@ type Job = {
   city: string
 }
 type JobOpeningProps = {
-  jobData: Job[]
+  jobData: Job[],
+  showButton?: boolean;
 }
 
 import React from 'react'
 import Button from './ui/Button'
+import Link from 'next/link'
 
-const JobOpening = ({jobData}:JobOpeningProps) => {
- 
+const JobOpening = ({ jobData, showButton = true }: JobOpeningProps) => {
+
+
   return (
     <section className='py-17 lg:py-25 2xl:py-30'>
       <div className="w-full md:max-w-220 lg:max-w-240 xl:max-w-250 2xl:max-w-294.75 mx-auto px-4 lg:px-0">
@@ -41,9 +44,10 @@ const JobOpening = ({jobData}:JobOpeningProps) => {
           ))}
 
         </div>
-        <div className='text-center'>
-        <Button>Explore More Jobs</Button>
-        </div>
+        {showButton &&
+          <div className='text-center'>
+            <Button><Link href='/job'>Explore More Jobs</Link></Button>
+          </div>}
       </div>
     </section>
   )

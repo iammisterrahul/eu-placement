@@ -31,7 +31,7 @@ const Footer = () => {
         { name: "About Us", link: "/about" },
         { name: "Cooperation", link: "/cooperation" },
         { name: "Work", link: "/work" },
-        { name: "Job Opening", link: "/job-opening" },
+        { name: "Job Opening", link: "/job" },
         { name: "Contact Us", link: "/contact" },
     ];
     return (

@@ -12,7 +12,7 @@ import Faq from "./_components/faq";
 import SocialIcons from "./_components/socialIcons";
 
 export default function Home() {
-       const jobData = [
+  const jobData = [
     {
       title: "Employee in a semi-finished products manufacturing",
       candidate: "Men, women, married couples up to 50 years old.",
@@ -41,6 +41,9 @@ export default function Home() {
         </section>
         <div className="relative">
           <Image src="/images/logo2.png" alt="call" className='block w-27 h-27 absolute -top-15 left-1/2 -translate-x-1/2 animate-spin [animation-duration:14s]' width={100} height={100} />
+          <svg xmlns="http://www.w3.org/2000/svg" width="29" height="50" viewBox="0 0 29 50" fill="none" className="absolute -top-8 left-1/2 -translate-x-1/2">
+            <path d="M0.174289 32.5976C0.174289 32.5976 14.4743 37.9098 14.4743 49.5C14.4743 37.9098 28.7743 32.5976 28.7743 32.5976M14.4743 48.2927L14.4743 -6.25073e-07" stroke="#566BFC" />
+          </svg>
         </div>
         <div className="relative">
           <Image src="/images/blur1.png" alt="blur" className='block w-100 h-100 absolute top-1/2 -translate-y-1/2 right-0' width={100} height={100} />
