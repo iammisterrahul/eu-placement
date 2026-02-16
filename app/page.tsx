@@ -40,7 +40,7 @@ export default function Home() {
           <Image src="/images/Union.png" alt="call" className='block w-40 md:w-45 lg:w-54.5 h-14 md:h-17 lg:h-18 absolute bottom-0 left-1/2 -translate-x-1/2' width={80} height={80} />
         </section>
         <div className="relative">
-          <Image src="/images/logo2.png" alt="call" className='block w-27 h-27 absolute -top-15 left-1/2 -translate-x-1/2 animate-spin [animation-duration:14s]' width={100} height={100} />
+          <Image src="/images/down.png" alt="call" className='block w-27 h-27 absolute -top-15 left-1/2 -translate-x-1/2 animate-spin [animation-duration:14s]' width={100} height={100} />
           <svg xmlns="http://www.w3.org/2000/svg" width="29" height="50" viewBox="0 0 29 50" fill="none" className="absolute -top-8 left-1/2 -translate-x-1/2">
             <path d="M0.174289 32.5976C0.174289 32.5976 14.4743 37.9098 14.4743 49.5C14.4743 37.9098 28.7743 32.5976 28.7743 32.5976M14.4743 48.2927L14.4743 -6.25073e-07" stroke="#566BFC" />
           </svg>

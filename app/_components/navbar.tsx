@@ -34,7 +34,7 @@ const Navbar = () => {
       <div className="w-full container mx-auto px-4">
         <div className="lg:px-auto w-full flex flex-row items-center justify-between py-3 gap-10">
           <Image
-            src="/images/logo.png"
+            src="/images/Logo.png"
             alt="logo"
             className="w-39 md:w-45 lg:w-50 h-12 md:h-14 lg:h-17.25 aspect-[200 /69] px-4 lg:px-0"
             width={120}
