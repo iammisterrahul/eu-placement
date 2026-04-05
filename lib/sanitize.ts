@@ -1,11 +1,7 @@
-import DOMPurify from "dompurify";
-import { JSDOM } from "jsdom";
-
-const window = new JSDOM("").window;
-const purify = DOMPurify(window as unknown as Parameters<typeof DOMPurify>[0]);
+import DOMPurify from "isomorphic-dompurify";
 
 export function sanitizeHtml(dirty: string): string {
-  return purify.sanitize(dirty, {
+  return DOMPurify.sanitize(dirty, {
     ALLOWED_TAGS: [
       "p",
       "br",
