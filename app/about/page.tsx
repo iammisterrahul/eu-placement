@@ -1,29 +1,28 @@
-import Image from "next/image"
-import Footer from "../_components/footer"
-import JobOpening from "../_components/jobOpening"
-import Navbar from "../_components/navbar"
-import SocialIcons from "../_components/socialIcons"
-import AboutUs from "./_components/AboutUs"
-import OurPeople from "./_components/OurPeople"
-import WhatWeDo from "./_components/WhatWeDo"
+import { getRecentApprovedJobs } from "@/lib/actions/jobs";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Footer from "../_components/footer";
+import JobOpening from "../_components/jobOpening";
+import Navbar from "../_components/navbar";
+import SocialIcons from "../_components/socialIcons";
+import AboutUs from "./_components/AboutUs";
+import OurPeople from "./_components/OurPeople";
+import WhatWeDo from "./_components/WhatWeDo";
 
-const About = () => {
-        const jobData = [
-    {
-      title: "Employee in a semi-finished products manufacturing",
-      candidate: "Men, women, married couples up to 50 years old.",
-      employment: "Umowa Zlecenia.",
-      workLocation: "Koluszki (Województwo Łódzkie), Poland.",
-      city: "Łódź, Poland."
-    },
-    {
-      title: "Stone Fabricators",
-      candidate: "Men, women, family couples up to 50 years old.",
-      employment: "Umowa zlecenia.",
-      workLocation: "Poland, Siedlce, Sokołowska 154.",
-      city: "Poland, Łódź."
-    }
-  ]
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Learn about EU Placement, a trusted recruitment agency helping businesses and candidates with legal employment across Europe.",
+  openGraph: {
+    title: "About EU Placement",
+    description:
+      "Trusted recruitment agency for legal employment across Europe.",
+    url: "https://euplacement.com/about",
+  },
+};
+
+const About = async () => {
+        const jobData = await getRecentApprovedJobs(2);
     return (
         <main>
             <section className="min-h-screen rounded-b-[60px] bg-[url('/images/aboutMobBg.png')]  xl:bg-[url('/images/aboutBg.png')] bg-no-repeat bg-cover relative">

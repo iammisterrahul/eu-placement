@@ -1,9 +1,8 @@
 "use client"
-import React from 'react'
-import Button from './ui/Button'
+import { motion, Variants } from 'framer-motion'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
-import { Variants } from 'framer-motion'
+import Link from 'next/link'
+import Button from './ui/Button'
 
 const Main = () => {
 const fadeUp:Variants  = {
@@ -70,7 +69,9 @@ const pop:Variants  = {
 
     {/* Button */}
     <motion.div variants={pop} transition={{ delay: 0.3 }}>
-      <Button>Consult Now</Button>
+      <Link href="/contact">
+        <Button>Consult Now</Button>
+      </Link>
     </motion.div>
 
     {/* Images */}

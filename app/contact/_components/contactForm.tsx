@@ -1,10 +1,15 @@
-import Button from '@/app/_components/ui/Button'
-import Input from '@/app/_components/ui/Input'
-import TextArea from '@/app/_components/ui/TextArea'
-import Image from 'next/image'
-import React from 'react'
+"use client";
+
+import Button from '@/app/_components/ui/Button';
+import Input from '@/app/_components/ui/Input';
+import TextArea from '@/app/_components/ui/TextArea';
+import { submitContactForm } from '@/lib/actions/forms';
+import { useFormAction } from '@/lib/hooks/useFormAction';
+import Image from 'next/image';
 
 const ContactForm = () => {
+  const { isPending, handleSubmit } = useFormAction(submitContactForm, "Message sent successfully!");
+
   return (
     <section className='py-17.5 lg:py-25 2xl:py-30'>
             <div className="w-full md:max-w-220 lg:max-w-240 xl:max-w-250 2xl:max-w-294.75 mx-auto px-4 lg:px-0">
@@ -18,15 +23,19 @@ const ContactForm = () => {
                     <div className='w-full lg:w-[50%] lg:pr-4'>
                        
                         <div>
-                            <form>
+                            <form onSubmit={handleSubmit}>
+                                {/* Honeypot field - hidden from users */}
+                                <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" />
                                 <div className='w-full'>
-                                <Input type='text' placeholder='Enter name' className='w-full mb-2.5 md:mb-3 2xl:mb-4'/>
-                                <Input type='email' placeholder='Enter email' className='w-full mb-2.5 md:mb-3 2xl:mb-4'/>
-                                <Input type='tel' placeholder='Enter phone number' className='w-full mb-2.5 md:mb-3 2xl:mb-4'/>
-                                <TextArea placeholder='Enter Message' className='w-full mb-2.5 md:mb-3 2xl:mb-4'/>
+                                <Input type='text' name='name' placeholder='Enter name' required className='w-full mb-2.5 md:mb-3 2xl:mb-4'/>
+                                <Input type='email' name='email' placeholder='Enter email' required className='w-full mb-2.5 md:mb-3 2xl:mb-4'/>
+                                <Input type='tel' name='phone' placeholder='Enter phone number' required className='w-full mb-2.5 md:mb-3 2xl:mb-4'/>
+                                <TextArea name='message' placeholder='Enter Message' required className='w-full mb-2.5 md:mb-3 2xl:mb-4'/>
                                 </div>
                                 <div className='text-right'>
-                                <Button>Submit</Button>
+                                <Button type="submit" isLoading={isPending} disabled={isPending}>
+                                    {isPending ? 'Submitting...' : 'Submit'}
+                                </Button>
                                 </div>
                             </form>
                         </div>

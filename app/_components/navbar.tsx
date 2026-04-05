@@ -1,9 +1,10 @@
 "use client"
+import { useSession } from "next-auth/react";
 import Image from "next/image";
-import Button from "./ui/Button";
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import Button from "./ui/Button";
 
 
 const Navbar = () => {
@@ -12,12 +13,13 @@ const Navbar = () => {
     { name: "About Us", link: "/about" },
     { name: "Cooperation", link: "/cooperation" },
     { name: "Work", link: "/work" },
-    { name: "Job Openings", link: "/job" },
+    { name: "Job Openings", link: "/jobs" },
     { name: "Contact Us", link: "/contact" },
   ];
   const [showMenu, setShowMenu] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname();
+  const { data: session, status } = useSession();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,6 +29,21 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  const isLoggedIn = status === "authenticated" && session?.user;
+  const role = session?.user?.role;
+
+  const getDashboardLabel = () => {
+    if (!isLoggedIn) return "Candidate";
+    if (role === "admin") return "Admin";
+    if (role === "recruiter") return "Recruiter";
+    return "Dashboard";
+  };
+
+  const getDashboardHref = () => {
+    if (!isLoggedIn) return "/auth/signin";
+    return "/dashboard";
+  };
 
   return (
     // <div className="fixed lg:block w-full">
@@ -52,13 +69,13 @@ const Navbar = () => {
             </ul>
           </div>
           <div className=" hidden lg:flex flex-row items-center gap-2">
-            <Link href='tel:'>
+            <Link href='tel:+447476686073'>
               <Image src="/images/call.svg" alt="call" width={24} height={24} />
             </Link>
-            <Link href="mailto:">
+            <Link href="mailto:info@euplacement.com">
               <Image src="/images/mail.svg" alt="mail" width={24} height={24} />
             </Link>
-            <Button variant="solid" className="ml-3">Candidate</Button>
+            <Button variant="solid" className="ml-3" as={Link} href={getDashboardHref()}>{getDashboardLabel()}</Button>
           </div>
 
           <Image src={"/images/mob-menu.png"} alt="mob-menu" width={60} height={60} className="md:w-25 md:h-25 lg:hidden" onClick={() => setShowMenu(true)} />
@@ -77,11 +94,14 @@ const Navbar = () => {
           <ul className="flex flex-col h-full items-center justify-center gap-4 md:gap-7">
             {NavItems.map((item, index) => (
               <li key={index} className="hover:text-primary cursor-pointer">
-                <Link href={item.link} className={`text-[14px] md:text-[24px] leading-0.5 font-normal ${pathname === item.link ? 'text-primary' : 'text-white'}`}>
+                <Link href={item.link} onClick={() => setShowMenu(false)} className={`text-[14px] md:text-[24px] leading-0.5 font-normal ${pathname === item.link ? 'text-primary' : 'text-white'}`}>
                   {item.name}
                 </Link>
               </li>
             ))}
+            <li>
+              <Button variant="solid" as={Link} href={getDashboardHref()} onClick={() => setShowMenu(false)}>{getDashboardLabel()}</Button>
+            </li>
           </ul>
         </div>}
     </div>

@@ -1,11 +1,18 @@
 "use client";
 
 import { Accordion, AccordionItem } from "@heroui/accordion";
+import { motion } from 'framer-motion';
 
 const Faq = () => {
     return (
         <section className='pb-17.5 lg:pb-25 2xl:pb-30'>
-            <div className="w-full md:max-w-220 lg:max-w-240 xl:max-w-250 2xl:max-w-294.75 mx-auto px-4 lg:px-0">
+            <motion.div
+                className="w-full md:max-w-220 lg:max-w-240 xl:max-w-250 2xl:max-w-294.75 mx-auto px-4 lg:px-0"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+            >
                 <div className="text-center">
                     <h4 className='text-[14px] lg:text-base leading-2 inline-block text-foreground rounded-[100px] border border-primary px-4 py-2.5'>FAQ</h4>
                     <h1 className='text-[22px] lg:text-[28px] 2xl:text-[32px] font-semibold leading-none py-1.5 text-foreground'>Frequently Asked Questions About Working in Europe</h1>
@@ -82,7 +89,7 @@ const Faq = () => {
                     </Accordion>
                 </div>
                 <p className="text-foreground text-center text-[14px] lg:text-[18px] font-normal">Still have questions? <span className="text-primary font-semibold">Contact EU Placement</span> today to start your Europe job application.</p>
-            </div>
+            </motion.div>
         </section>
     );
 };

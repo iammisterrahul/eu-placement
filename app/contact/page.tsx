@@ -1,8 +1,20 @@
-import React from 'react'
-import Navbar from '../_components/navbar'
-import SocialIcons from '../_components/socialIcons'
-import Footer from '../_components/footer'
-import ContactForm from './_components/contactForm'
+import type { Metadata } from "next";
+import Footer from '../_components/footer';
+import Navbar from '../_components/navbar';
+import SocialIcons from '../_components/socialIcons';
+import ContactForm from './_components/contactForm';
+
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description:
+    "Get in touch with EU Placement for job opportunities, hiring requirements, work permits, and recruitment support across Europe.",
+  openGraph: {
+    title: "Contact EU Placement",
+    description:
+      "Reach out for job opportunities and recruitment support in Europe.",
+    url: "https://euplacement.com/contact",
+  },
+};
 
 const ContactUs = () => {
   return (

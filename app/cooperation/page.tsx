@@ -1,8 +1,20 @@
-import React from 'react'
-import Navbar from '../_components/navbar'
-import SocialIcons from '../_components/socialIcons'
-import CooperationSec from './_components/cooperation'
-import Footer from '../_components/footer'
+import type { Metadata } from "next";
+import Footer from '../_components/footer';
+import Navbar from '../_components/navbar';
+import SocialIcons from '../_components/socialIcons';
+import CooperationSec from './_components/cooperation';
+
+export const metadata: Metadata = {
+  title: "Cooperation",
+  description:
+    "Partner with EU Placement for recruitment cooperation and staffing solutions across Europe.",
+  openGraph: {
+    title: "Cooperation | EU Placement",
+    description:
+      "Recruitment cooperation and staffing partnerships in Europe.",
+    url: "https://euplacement.com/cooperation",
+  },
+};
 
 const Cooperation = () => {
     return (

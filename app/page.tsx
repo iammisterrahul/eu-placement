@@ -1,36 +1,64 @@
+import { getRecentApprovedJobs } from "@/lib/actions/jobs";
+import type { Metadata } from "next";
 import Image from "next/image";
-import Main from "./_components/main";
-import Navbar from "./_components/navbar";
+import Faq from "./_components/faq";
+import Footer from "./_components/footer";
 import Jobass from "./_components/jobass";
 import JobOpening from "./_components/jobOpening";
-import Services from "./_components/services";
-import Footer from "./_components/footer";
+import Main from "./_components/main";
+import Navbar from "./_components/navbar";
 import Requirement from "./_components/requirement";
 import Resume from "./_components/resume";
-import Testimonials from "./_components/testimonials";
-import Faq from "./_components/faq";
+import Services from "./_components/services";
 import SocialIcons from "./_components/socialIcons";
+import Testimonials from "./_components/testimonials";
 
-export default function Home() {
-  const jobData = [
-    {
-      title: "Employee in a semi-finished products manufacturing",
-      candidate: "Men, women, married couples up to 50 years old.",
-      employment: "Umowa Zlecenia.",
-      workLocation: "Koluszki (Województwo Łódzkie), Poland.",
-      city: "Łódź, Poland."
-    },
-    {
-      title: "Stone Fabricators",
-      candidate: "Men, women, family couples up to 50 years old.",
-      employment: "Umowa zlecenia.",
-      workLocation: "Poland, Siedlce, Sokołowska 154.",
-      city: "Poland, Łódź."
-    }
-  ]
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "EU Placement | Full-Time Jobs in Europe for Skilled Workers",
+  description:
+    "EU Placement helps businesses hire skilled and reliable workers while assisting candidates in securing legal full-time jobs across Europe. Submit your resume or post hiring requirements today.",
+  openGraph: {
+    title: "EU Placement | Full-Time Jobs in Europe",
+    description:
+      "Hire skilled workers or find legal full-time jobs across Europe with EU Placement.",
+    url: "https://euplacement.com",
+  },
+};
+
+export default async function Home() {
+  const jobData = await getRecentApprovedJobs(2);
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "EU Placement",
+            url: "https://euplacement.com",
+            logo: "https://euplacement.com/images/Logo.png",
+            description:
+              "EU Placement helps businesses hire skilled workers and assists candidates in securing legal full-time jobs across Europe.",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "124, City Road",
+              addressLocality: "London",
+              postalCode: "EC1V 2NX",
+              addressCountry: "GB",
+            },
+            contactPoint: {
+              "@type": "ContactPoint",
+              telephone: "+44-7476-686073",
+              contactType: "customer service",
+              email: "info@euplacement.com",
+            },
+          }),
+        }}
+      />
       <main>
         {/* <section className="min-w-screen min-h-screen rounded-b-[60px] bg-[url('/images/hero-mob.jpg')]  lg:bg-[url('/images/hero-bg.jpg')] bg-no-repeat bg-cover relative"> */}
         <section className="xl:min-h-screen rounded-b-[60px] bg-[url('/images/hero-mob.jpg')]  lg:bg-[url('/images/hero-bg.jpg')] bg-no-repeat bg-cover relative">

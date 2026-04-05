@@ -1,42 +1,27 @@
-import React from 'react'
-import Navbar from '../_components/navbar'
-import SocialIcons from '../_components/socialIcons'
-import JobOpening from '../_components/jobOpening'
-import Faq from '../_components/faq'
-import Footer from '../_components/footer'
-import Image from 'next/image'
+import { getRecentApprovedJobs } from '@/lib/actions/jobs';
+import type { Metadata } from "next";
+import Image from 'next/image';
+import Faq from '../_components/faq';
+import Footer from '../_components/footer';
+import JobOpening from '../_components/jobOpening';
+import Navbar from '../_components/navbar';
+import SocialIcons from '../_components/socialIcons';
 
-const JobOpenings = () => {
-     const jobData = [
-    {
-      title: "Employee in a semi-finished products manufacturing",
-      candidate: "Men, women, married couples up to 50 years old.",
-      employment: "Umowa Zlecenia.",
-      workLocation: "Koluszki (Województwo Łódzkie), Poland.",
-      city: "Łódź, Poland."
-    },
-    {
-      title: "Stone Fabricators",
-      candidate: "Men, women, family couples up to 50 years old.",
-      employment: "Umowa zlecenia.",
-      workLocation: "Poland, Siedlce, Sokołowska 154.",
-      city: "Poland, Łódź."
-    },
-    {
-      title: "Stone Fabricators",
-      candidate: "Men, women, family couples up to 50 years old.",
-      employment: "Umowa zlecenia.",
-      workLocation: "Poland, Siedlce, Sokołowska 154.",
-      city: "Poland, Łódź."
-    },
-    {
-      title: "Stone Fabricators",
-      candidate: "Men, women, family couples up to 50 years old.",
-      employment: "Umowa zlecenia.",
-      workLocation: "Poland, Siedlce, Sokołowska 154.",
-      city: "Poland, Łódź."
-    }
-  ]
+export const metadata: Metadata = {
+  title: "Job Openings",
+  description:
+    "Browse current job openings and full-time employment opportunities in Europe with EU Placement.",
+  openGraph: {
+    title: "Job Openings | EU Placement",
+    description:
+      "Current full-time employment opportunities in Europe.",
+    url: "https://euplacement.com/job",
+  },
+};
+
+const JobOpenings = async () => {
+    const jobData = await getRecentApprovedJobs(10);
+
     return (
         <main>
             <section className="min-h-screen rounded-b-[60px] bg-[url('/images/jobOpeningMobBg.png')]  xl:bg-[url('/images/jobOpeningBg.png')] bg-no-repeat bg-cover relative">

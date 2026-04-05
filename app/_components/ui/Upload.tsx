@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 
-const Upload = () => {
+type UploadProps = {
+    name?: string;
+    accept?: string;
+};
+
+const Upload = ({ name = "resume", accept = ".pdf,.doc,.docx" }: UploadProps) => {
     const [fileName, setFileName] = useState("");
     return (
         <div className="flex items-center gap-4">
@@ -15,6 +20,8 @@ const Upload = () => {
                 </span>
                 <input
                     type="file"
+                    name={name}
+                    accept={accept}
                     className="hidden outline-primary"
                     onChange={(e) => {
                         const file = e.target.files?.[0];

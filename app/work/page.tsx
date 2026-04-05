@@ -1,30 +1,28 @@
-import React from 'react'
-import Navbar from '../_components/navbar'
-import SocialIcons from '../_components/socialIcons'
-import WorkSec from './_components/workSec'
-import EmployeeBenefits from './_components/employeeBenefits'
-import JobOpening from '../_components/jobOpening'
-import Faq from '../_components/faq'
-import Footer from '../_components/footer'
-import Image from 'next/image'
+import { getRecentApprovedJobs } from '@/lib/actions/jobs';
+import type { Metadata } from "next";
+import Image from 'next/image';
+import Faq from '../_components/faq';
+import Footer from '../_components/footer';
+import JobOpening from '../_components/jobOpening';
+import Navbar from '../_components/navbar';
+import SocialIcons from '../_components/socialIcons';
+import EmployeeBenefits from './_components/employeeBenefits';
+import WorkSec from './_components/workSec';
 
-const Work = () => {
-      const jobData = [
-    {
-      title: "Employee in a semi-finished products manufacturing",
-      candidate: "Men, women, married couples up to 50 years old.",
-      employment: "Umowa Zlecenia.",
-      workLocation: "Koluszki (Województwo Łódzkie), Poland.",
-      city: "Łódź, Poland."
-    },
-    {
-      title: "Stone Fabricators",
-      candidate: "Men, women, family couples up to 50 years old.",
-      employment: "Umowa zlecenia.",
-      workLocation: "Poland, Siedlce, Sokołowska 154.",
-      city: "Poland, Łódź."
-    }
-  ]
+export const metadata: Metadata = {
+  title: "Work in Europe",
+  description:
+    "Discover full-time employment opportunities, employee benefits, and work culture in Europe with EU Placement.",
+  openGraph: {
+    title: "Work in Europe | EU Placement",
+    description:
+      "Full-time employment opportunities and benefits in Europe.",
+    url: "https://euplacement.com/work",
+  },
+};
+
+const Work = async () => {
+  const jobData = await getRecentApprovedJobs(2);
   return (
     <main>
       <section className="min-h-screen rounded-b-[60px] bg-[url('/images/workMobBg.png')]  xl:bg-[url('/images/workBg.png')] bg-no-repeat bg-cover relative">

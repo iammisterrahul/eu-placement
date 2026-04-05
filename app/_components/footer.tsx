@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
 
 const Footer = () => {
     const footerInfo = [
@@ -31,7 +30,7 @@ const Footer = () => {
         { name: "About Us", link: "/about" },
         { name: "Cooperation", link: "/cooperation" },
         { name: "Work", link: "/work" },
-        { name: "Job Opening", link: "/job" },
+        { name: "Job Opening", link: "/jobs" },
         { name: "Contact Us", link: "/contact" },
     ];
     return (

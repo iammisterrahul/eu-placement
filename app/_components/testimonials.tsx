@@ -1,9 +1,9 @@
 "use client"
-import React from 'react'
-import EmblaCarousel from './ui/EmblaCarousel'
 import { EmblaOptionsType } from 'embla-carousel'
-import '../../public/css/embla.css'
+import { motion } from 'framer-motion'
 import Image from 'next/image'
+import '../../public/css/embla.css'
+import EmblaCarousel from './ui/EmblaCarousel'
 
 const Testimonials = () => {
     const OPTIONS: EmblaOptionsType = { align: 'start' }
@@ -55,7 +55,13 @@ const Testimonials = () => {
 
     return (
         <section className='py-17.5 lg:py-25 2xl:py-30'>
-            <div className="w-full md:max-w-220 lg:max-w-240 xl:max-w-250 2xl:max-w-294.75 mx-auto px-4 lg:px-0">
+            <motion.div
+                className="w-full md:max-w-220 lg:max-w-240 xl:max-w-250 2xl:max-w-294.75 mx-auto px-4 lg:px-0"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+            >
                 <div className='text-center'>
                     <h4 className='text-[14px] lg:text-base leading-2 inline-block text-foreground rounded-[100px] border border-primary px-4 py-2.5'>Testimonials</h4>
                     <h1 className='text-[22px] lg:text-[28px] 2xl:text-[32px] font-semibold leading-none py-1.5 text-foreground'>What People Say About EU Placement</h1>
@@ -155,7 +161,7 @@ const Testimonials = () => {
                     </div> */}
 
                 </div>
-            </div>
+            </motion.div>
         </section>
     )
 }
