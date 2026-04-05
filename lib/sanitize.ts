@@ -1,8 +1,8 @@
-import DOMPurify from "isomorphic-dompurify";
+import sanitize from "sanitize-html";
 
 export function sanitizeHtml(dirty: string): string {
-  return DOMPurify.sanitize(dirty, {
-    ALLOWED_TAGS: [
+  return sanitize(dirty, {
+    allowedTags: [
       "p",
       "br",
       "strong",
@@ -22,7 +22,10 @@ export function sanitizeHtml(dirty: string): string {
       "a",
       "img",
     ],
-    ALLOWED_ATTR: ["href", "src", "alt", "target", "rel"],
+    allowedAttributes: {
+      a: ["href", "target", "rel"],
+      img: ["src", "alt"],
+    },
   });
 }
 
